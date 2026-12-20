@@ -9,7 +9,7 @@ A Nix flake that provides the tool and the pinned firmware image for flashing **
 - **`packages.<system>.dup`** — the original Dell DUP, for provenance.
 - **`devShells.<system>.default`** — the flasher plus `sg3_utils` and `util-linux`, with the image path exported as `$PX05_FW`.
 
-`formatter` and `checks.formatting` are maintenance outputs.
+`formatter.<system>` and `checks.<system>.formatting` are maintenance outputs.
 
 `<system>` is `x86_64-linux` or `aarch64-linux`. The flasher drives the disk through the host's own SCSI/SAS stack (`/sys/block`, SCSI generic pass-through), so there is nothing to build or run on macOS.
 
